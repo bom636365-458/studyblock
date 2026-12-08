@@ -3,7 +3,7 @@
 공부만을 위해 만든 **일간·주간 타임블록 플래너**. 단일 HTML 파일(`index.html`) 하나로 동작하고,
 모든 기록은 브라우저 `localStorage`에 남습니다. 외부 의존은 Google Fonts(Jua·Gowun Dodum)뿐입니다.
 
-- 라이브(배포 후): https://bom636365-458.github.io/studyblock/
+- 라이브: https://bom636365-458.github.io/studyblock/ (2026-12-08 배포 · HTTP 200 · 본문 sha256 일치 확인)
 - 만든 날: 2026-12-08
 
 ## 무엇이 되나
@@ -41,7 +41,8 @@
 
 ```
 index.html           # 앱 전체 (HTML + CSS + JS 한 파일)
-tests/test_app.py    # Playwright 실브라우저 테스트 83개
+tests/test_app.py    # Playwright 실브라우저 테스트 89개
+tests/live_check.py  # 라이브 URL 점검(390×844 콘솔 에러 0·오버플로 0)
 screens/             # 일간·주간·완료·진도·인증, 320px·1280px 스크린샷
 push.sh              # GitHub Pages 배포 스크립트
 ```
@@ -69,3 +70,7 @@ python3 tests/test_app.py
 bash push.sh          # 기본 저장소 이름: studyblock
 bash push.sh 새이름    # 다른 저장소로
 ```
+
+`main`과 `gh-pages` 두 브랜치에 같은 내용을 올립니다(Pages 소스가 `gh-pages` / (root)인 저장소가 있어서).
+Pages가 아직 꺼진 새 저장소는 **`gh-pages` 브랜치를 푸시하면 Pages가 자동으로 켜집니다**(`status=built`까지 1분 안팎).
+스크립트는 푸시 후 라이브 HTTP 200과 `index.html` sha256 일치를 최대 5분 확인합니다.
